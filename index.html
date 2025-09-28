@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aymura Music</title>
+    <meta name="description" content="Aymura Music" />
+    <meta name="theme-color" content="#6d28d9" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: [
+                "ui-sans-serif",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "Inter",
+                "sans-serif",
+              ],
+            },
+            boxShadow: {
+              glow: "0 0 0 2px rgba(168,85,247,.5), 0 0 35px rgba(168,85,247,.35)",
+            },
+            animation: {
+              "fade-in": "fadeIn .5s ease-out both",
+              "zoom-in": "zoomIn .3s ease-out both",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: 0, transform: "translateY(6px)" },
+                "100%": { opacity: 1, transform: "translateY(0)" },
+              },
+              zoomIn: {
+                "0%": { opacity: 0, transform: "scale(0.95)" },
+                "100%": { opacity: 1, transform: "scale(1)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+  </head>
+  <body class="bg-[#07070a] text-white font-display">
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
+      <div
+        class="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-purple-700/20 blur-3xl"
+      ></div>
+      <div
+        class="absolute top-1/3 -left-40 h-80 w-80 rounded-full bg-fuchsia-600/20 blur-3xl"
+      ></div>
+    </div>
+
+    <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all">
+      <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <a href="#home" class="flex items-center space-x-3">
+            <span
+              class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-fuchsia-600 shadow-glow"
+            >
+              <img
+                src="img/icon.jpg"
+                alt="Logo Aymura Music"
+                class="h-full w-full object-contain rounded-xl"
+              />
+            </span>
+            <span class="text-xl font-bold tracking-wide">Aymura Music</span>
+          </a>
+          <button
+            id="mobileBtn"
+            class="md:hidden inline-flex items-center justify-center rounded-lg p-2 ring-1 ring-white/10 hover:ring-white/30 focus:outline-none"
+            aria-label="Abrir Menú"
+            aria-expanded="false"
+          >
+            <svg
+              class="h-6 w-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+          <div class="hidden md:flex items-center gap-8">
+            <ul
+              id="navLinks"
+              class="flex items-center space-x-8 text-sm font-medium"
+            >
+              <li>
+                <a class="nav-link opacity-80 hover:opacity-100" href="#about"
+                  >Nosotros</a
+                >
+              </li>
+              <li>
+                <a class="nav-link opacity-80 hover:opacity-100" href="#artists"
+                  >Artistas</a
+                >
+              </li>
+              <li>
+                <a class="nav-link opacity-80 hover:opacity-100" href="#gallery"
+                  >Galería</a
+                >
+              </li>
+              <li>
+                <a class="nav-link opacity-80 hover:opacity-100" href="#events"
+                  >Eventos</a
+                >
+              </li>
+            </ul>
+            <a
+              class="rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 px-4 py-2 text-sm shadow-glow hover:shadow-lg hover:shadow-fuchsia-700/30"
+              href="#contact"
+              >Contacto</a
+            >
+          </div>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden animate-fade-in">
+          <ul class="space-y-2 pb-4 text-sm">
+            <li>
+              <a
+                class="block rounded-lg px-3 py-2 hover:bg-white/5"
+                href="#about"
+                >Nosotros</a
+              >
+            </li>
+            <li>
+              <a
+                class="block rounded-lg px-3 py-2 hover:bg-white/5"
+                href="#artists"
+                >Artistas</a
+              >
+            </li>
+            <li>
+              <a
+                class="block rounded-lg px-3 py-2 hover:bg-white/5"
+                href="#gallery"
+                >Galería</a
+              >
+            </li>
+            <li>
+              <a
+                class="block rounded-lg px-3 py-2 hover:bg-white/5"
+                href="#events"
+                >Eventos</a
+              >
+            </li>
+            <li>
+              <a
+                class="block rounded-lg px-3 py-2 hover:bg-white/5"
+                href="#contact"
+                >Contacto</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <section
+      id="home"
+      class="relative min-h-[92vh] flex items-center justify-center overflow-hidden"
+    >
+      <img
+        src="https://picsum.photos/1600/900"
+        alt="Paisaje aleatorio"
+        class="absolute inset-0 h-full w-full object-cover opacity-40"
+      />
+
+      <div
+        class="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/40 to-transparent"
+      ></div>
+
+      <div class="relative z-10 mx-auto max-w-5xl px-6 py-24 text-center">
+        <p
+          class="mx-auto mb-4 inline-block rounded-full border border-white/15 px-4 py-1 text-xs tracking-widest uppercase text-white/80 animate-fade-in"
+          style="animation-delay: 200ms"
+        >
+          Tu Agencia de Musica
+        </p>
+
+        <h1
+          class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight animate-fade-in"
+          style="animation-delay: 400ms"
+        >
+          Donde el Talento
+          <span
+            class="bg-gradient-to-r from-purple-400 to-fuchsia-400 bg-clip-text text-transparent"
+          >
+            encuentra su Escenario.</span
+          >
+        </h1>
+
+        <p
+          class="mt-4 text-white/80 max-w-2xl mx-auto animate-fade-in"
+          style="animation-delay: 600ms"
+        >
+          Somos la agencia de representación que conecta artistas con
+          oportunidades inolvidables.
+        </p>
+
+        <div
+          class="mt-8 flex flex-wrap items-center justify-center gap-4 animate-fade-in"
+          style="animation-delay: 800ms"
+        >
+          <a
+            href="#artists"
+            class="rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-600 px-6 py-3 font-semibold shadow-glow transition-transform hover:scale-105"
+          >
+            Conoce a Nuestros Musicos</a
+          >
+          <a
+            href="#about"
+            class="rounded-2xl border border-white/15 px-6 py-3 font-semibold hover:bg-white/5 transition-transform hover:scale-105"
+          >
+            Sobre la Agencia</a
+          >
+        </div>
+
+        <div
+          class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center max-w-3xl mx-auto animate-fade-in"
+          style="animation-delay: 1000ms"
+        >
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur transition-transform hover:scale-105 hover:bg-white/10"
+          >
+            <p class="text-3xl font-bold" data-counter="10">0</p>
+            <p class="text-sm text-white/70">Músicos</p>
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur transition-transform hover:scale-105 hover:bg-white/10"
+          >
+            <p class="text-3xl font-bold" data-counter="50">0</p>
+            <p class="text-sm text-white/70">Shows Realizados</p>
+          </div>
+          <div
+            class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur transition-transform hover:scale-105 hover:bg-white/10"
+          >
+            <p class="text-3xl font-bold" data-counter="25">0</p>
+            <p class="text-sm text-white/70">Shows Planificados</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="relative py-20">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="grid items-center gap-16 md:grid-cols-2">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight">Sobre Nosotros</h2>
+
+            <div class="mt-6 space-y-6 text-white/80">
+              <p class="italic text-white/70">
+                El 25 de mayo de 2025, en el marco de un evento familiar muy
+                especial, nació Aymurá, representante de artistas y productora
+                de eventos. Su creadora, inspirada por la fuerza de ese
+                encuentro y acompañada por grandes talentos, decidió dar forma a
+                un sueño: construir un espacio donde el canto, la danza y
+                diversas expresiones artísticas puedan llegar a cada persona,
+                tocando corazones y transformando momentos en recuerdos
+                inolvidables.
+              </p>
+              <p>
+                En Aymurá creemos en el arte como puente de unión. Por eso,
+                nuestra cartelera ofrece una amplia variedad de artistas y
+                géneros, para que cada persona encuentre la propuesta perfecta
+                para su evento, capaz de deleitar, emocionar y agasajar a sus
+                invitados.
+              </p>
+              <p>
+                Nos acompañan artistas comprometidos con su vocación y
+                trayectoria, quienes junto a nosotros se embarcan en este viaje
+                de crecimiento y expansión. La misión de Aymurá es abrir las
+                puertas de cada hogar, cada escenario y cada espacio cultural
+                para que el arte florezca y se comparta con alegría.
+              </p>
+              <p class="font-semibold text-purple-300">
+                Los recibimos con un abrazo grande y con toda la disposición
+                para acompañarlos en la organización de su evento. En nombre de
+                Aymurá, quedamos a su servicio para hacer de cada ocasión una
+                experiencia única e inolvidable.
+              </p>
+            </div>
+          </div>
+
+          <div class="relative flex items-center justify-center p-8">
+            <div
+              aria-hidden="true"
+              class="absolute inset-4 rounded-2xl bg-purple-600/30 blur-xl -rotate-2"
+            ></div>
+            <img
+              class="relative w-full max-w-lg rounded-2xl shadow-2xl"
+              src="img/IMG-20250924-WA0012.jpg"
+              alt="Sobre Aymura Music"
+            />
+            <img
+              class="absolute -top-8 -right-10 w-48 rounded-xl border border-white/10 shadow-lg"
+              src="img/IMG-20250924-WA0015.jpg"
+              alt="Multitud en concierto"
+            />
+            <img
+              class="absolute -bottom-8 -left-8 w-40 rounded-xl border border-white/10 shadow-lg"
+              src="img/IMG-20250924-WA0019.jpg"
+              alt="Artista en vivo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="artists" class="relative py-20">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="mb-10 text-center">
+          <h2 class="text-3xl font-bold">Nuestros representantes</h2>
+          <p class="mt-2 text-white/70 max-w-2xl mx-auto">
+            Talento emergente, que marca la diferencia.
+          </p>
+        </div>
+
+        <div class="swiper swiper-artists">
+          <div class="swiper-wrapper"></div>
+          <div class="swiper-pagination-artists"></div>
+          <div class="swiper-button-prev swiper-button-prev-artists"></div>
+          <div class="swiper-button-next swiper-button-next-artists"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="relative py-20 overflow-hidden">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="mb-10 text-center">
+          <h2 class="text-3xl font-bold">Galería de Momentos</h2>
+          <p class="mt-2 text-white/70 max-w-2xl mx-auto">
+            Desde la previa hasta el escenario, capturamos todos los momentos.
+          </p>
+        </div>
+
+        <div class="swiper swiper-gallery">
+          <div class="swiper-wrapper"></div>
+
+          <div class="swiper-pagination"></div>
+
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="relative py-20">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <h2 class="text-3xl font-bold">Eventos</h2>
+          <div
+            class="inline-flex rounded-xl border border-white/15 p-1 text-sm"
+          >
+            <button
+              data-tab="proximos"
+              class="event-tab-btn rounded-lg px-4 py-1.5"
+            >
+              Próximos
+            </button>
+            <button
+              data-tab="finalizados"
+              class="event-tab-btn rounded-lg px-4 py-1.5"
+            >
+              Finalizados
+            </button>
+          </div>
+        </div>
+        <div
+          id="eventList"
+          class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        ></div>
+      </div>
+    </section>
+
+    <section id="contact" class="relative py-20">
+      <div class="mx-auto max-w-6xl px-6">
+        <div class="grid gap-8 md:grid-cols-2">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+            <h3 class="text-2xl font-semibold">Contacta con nosotros</h3>
+            <p class="mt-2 text-white/70">
+              Para consultas eventos, informacion de musicos o cualquier otra
+              consulta:
+            </p>
+            <ul class="mt-8 space-y-4 text-white/80">
+              <li class="group flex items-center gap-4">
+                <span
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600/20"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 text-purple-300 group-hover:text-white transition"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </span>
+                <a
+                  href="mailto:aymuramusic@gmail.com"
+                  class="group-hover:text-white transition"
+                  >aymuramusic@gmail.com</a
+                >
+              </li>
+
+              <li class="group flex items-center gap-4">
+                <span
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600/20"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 text-purple-300 group-hover:text-white transition"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                  </svg>
+                </span>
+                <span class="group-hover:text-white transition"
+                  >Caseros, Buenos Aires, Argentina.</span
+                >
+              </li>
+
+              <li class="group flex items-center gap-4">
+                <span
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600/20"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 text-purple-300 group-hover:text-white transition"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266.058 1.644.07 4.85.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.058-1.689-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441 1.441-.645 1.441-1.441-.645-1.44-1.441-1.44z"
+                    />
+                  </svg>
+                </span>
+                <a
+                  href="https://www.instagram.com/aymuramusic"
+                  target="_blank"
+                  class="group-hover:text-white transition"
+                  >@aymuramusic</a
+                >
+              </li>
+
+              <li class="group flex items-center gap-4">
+                <span
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-purple-600/20"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 text-purple-300 group-hover:text-white transition"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01s-.52.074-.792.372c-.272.296-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"
+                    />
+                  </svg>
+                </span>
+                <a
+                  href="https://wa.me/541169792070"
+                  target="_blank"
+                  class="group-hover:text-white transition"
+                  >Chatea con nosotros</a
+                >
+              </li>
+            </ul>
+          </div>
+          <form
+            id="contactForm"
+            class="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-white/[0.02] p-6 shadow-xl"
+          >
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs text-white/60">Nombre</label
+                ><input
+                  name="first"
+                  required
+                  class="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:border-purple-500"
+                />
+              </div>
+              <div>
+                <label class="block text-xs text-white/60">Apellido</label
+                ><input
+                  name="last"
+                  required
+                  class="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:border-purple-500"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-white/60">Email</label
+                ><input
+                  type="email"
+                  name="email"
+                  required
+                  class="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:border-purple-500"
+                />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-white/60">Mensaje</label
+                ><textarea
+                  name="message"
+                  rows="4"
+                  required
+                  class="mt-1 w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 outline-none focus:border-purple-500"
+                ></textarea>
+              </div>
+            </div>
+            <button
+              class="mt-4 w-full rounded-xl bg-gradient-to-br from-purple-600 to-fuchsia-600 px-6 py-3 font-semibold shadow-glow"
+            >
+              Enviar Mensaje
+            </button>
+            <p id="contactMsg" class="mt-3 text-sm text-white/70"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="border-t border-white/10 py-10 text-center text-sm text-white/60"
+    >
+      <div class="mx-auto max-w-7xl px-6">
+        <div
+          class="flex flex-col items-center justify-between gap-6 md:flex-row"
+        >
+          <p>Realizado por Tecno CF 2025, todos los derechos reservados.</p>
+          <a
+            href="https://www.instagram.com/tecno_cf/"
+            target="_blank"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-1 hover:bg-white/5"
+          >
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.584-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.584.069-4.85c.149-3.225 1.664-4.771 4.919-4.919 1.266.058 1.644.07 4.85.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.059-1.281.073-1.689.073-4.948s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98-1.281-.058-1.689-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441 1.441-.645 1.441-1.441-.645-1.44-1.441-1.44z"
+              />
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="toTop"
+      class="fixed bottom-5 right-5 z-50 hidden rounded-full bg-white/10 p-3 backdrop-blur hover:bg-white/20"
+      aria-label="Volver arriba"
+    >
+      <svg
+        class="h-6 w-6"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M5 15l7-7 7 7"
+        />
+      </svg>
+    </button>
+
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[70] hidden place-items-center bg-black/90 p-6 animate-fade-in"
+    >
+      <button
+        id="closeLightbox"
+        class="absolute right-5 top-5 rounded-lg p-2 hover:bg-white/10"
+      >
+        <svg
+          class="h-7 w-7"
+          stroke="currentColor"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+      <button
+        id="prevImg"
+        class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full p-3 hover:bg-white/10"
+      >
+        <svg
+          class="h-8 w-8"
+          stroke="currentColor"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
+      <button
+        id="nextImg"
+        class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-3 hover:bg-white/10"
+      >
+        <svg
+          class="h-8 w-8"
+          stroke="currentColor"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </button>
+      <div class="max-h-[85vh] max-w-6xl select-none">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Vista expandida"
+          class="mx-auto block max-h-[85vh] w-auto rounded-2xl shadow-2xl no-scrollbar"
+        />
+        <p id="lightboxCap" class="mt-3 text-center text-sm text-white/70"></p>
+      </div>
+    </div>
+
+    <div
+      id="spotifyModal"
+      class="fixed inset-0 z-[70] hidden place-items-center bg-black/90 p-4 animate-fade-in"
+    >
+      <div class="relative w-full max-w-lg animate-zoom-in">
+        <button
+          id="closeSpotifyModal"
+          class="absolute -top-3 -right-3 rounded-full p-2 bg-black/50 hover:bg-white/20 z-10"
+        >
+          <svg
+            class="h-6 w-6"
+            stroke="currentColor"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+        <div
+          id="spotifyEmbedContainer"
+          class="rounded-xl overflow-hidden"
+        ></div>
+      </div>
+    </div>
+
+    <div
+      id="eventMediaModal"
+      class="fixed inset-0 z-[80] hidden place-items-center bg-black/95 p-4 animate-fade-in"
+    >
+      <button
+        id="closeEventMediaModal"
+        class="absolute right-5 top-5 rounded-lg p-2 hover:bg-white/10 z-10"
+      >
+        <svg
+          class="h-7 w-7"
+          stroke="currentColor"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 18L18 6M6 6l12 12"
+          ></path>
+        </svg>
+      </button>
+      <button
+        id="prevEventMedia"
+        class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full p-3 hover:bg-white/10"
+      >
+        <svg
+          class="h-8 w-8"
+          stroke="currentColor"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          ></path>
+        </svg>
+      </button>
+      <button
+        id="nextEventMedia"
+        class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-3 hover:bg-white/10"
+      >
+        <svg
+          class="h-8 w-8"
+          stroke="currentColor"
+          fill="none"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5l7 7-7 7"
+          ></path>
+        </svg>
+      </button>
+
+      <div
+        id="eventMediaContainer"
+        class="relative flex h-full w-full max-w-4xl items-center justify-center max-h-[80vh]"
+      ></div>
+      <p
+        id="eventMediaCaption"
+        class="absolute bottom-5 left-1/2 -translate-x-1/2 text-sm text-white/70"
+      ></p>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>
