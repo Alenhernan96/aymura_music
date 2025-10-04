@@ -3,6 +3,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
+  const introSplash = $("#intro-splash");
+  const introVideo = $("#intro-video");
+  const skipBtn = $("#skip-intro-btn");
+  const mainContent = $("#main-content");
+
+  // Función para iniciar el sitio (ocultar intro, mostrar contenido)
+  let siteStarted = false;
+  function startSite() {
+    if (siteStarted || !introSplash || !mainContent) return;
+    siteStarted = true;
+
+    // Oculta la intro con un fade-out
+    introSplash.classList.add("hidden");
+
+    // Muestra el contenido principal con un fade-in
+    mainContent.style.visibility = "visible";
+    mainContent.style.opacity = "1";
+
+    // Elimina la intro del DOM después de la transición para mejorar el rendimiento
+    introSplash.addEventListener(
+      "transitionend",
+      () => {
+        introSplash.remove();
+      },
+      { once: true }
+    );
+  }
+
+  // Inicia el sitio cuando el video termina
+  introVideo?.addEventListener("ended", startSite);
+
+  // Inicia el sitio si el usuario hace clic en el botón
+  skipBtn?.addEventListener("click", startSite);
+
+  // Como seguridad, si el video falla en cargar/reproducir, inicia el sitio después de 10s
+  setTimeout(startSite, 10000);
+
   // --- DECLARACIONES GLOBALES DE MODALES ---
   // CORRECCIÓN: Declaramos las variables de los modales aquí para que sean accesibles globalmente
   const spotifyModal = $("#spotifyModal");
@@ -91,44 +128,50 @@ document.addEventListener("DOMContentLoaded", () => {
     const artists = [
       {
         name: "Pocho Alvarez",
-        genre: "Folclore",
+        genre: "Folklore",
         img: "img/IMG-20250925-WA0025.jpg",
         spotifyEmbedUrl: "...",
       },
       {
         name: "Ainoha Grande",
-        genre: "Folclore",
+        genre: "Folklore",
         img: "img/IMG-20250925-WA0026.jpg",
         spotifyEmbedUrl: "...",
       },
       {
         name: "Jorge Rios",
-        genre: "Folclore",
+        genre: "Folklore",
         img: "img/IMG-20250925-WA0027.jpg",
         spotifyEmbedUrl: "...",
       },
       {
         name: "Jose Luis Folk",
-        genre: "Folclore",
+        genre: "Folklore",
         img: "img/IMG-20250925-WA0028.jpg",
         spotifyEmbedUrl: "...",
       },
       {
         name: "Luciana Benitez",
-        genre: "Folclore",
+        genre: "Folklore",
         img: "img/IMG-20250925-WA0034.jpg",
         spotifyEmbedUrl: "...",
       },
       {
         name: "La Folklorica",
-        genre: "Folclore",
+        genre: "Folklore",
         img: "img/IMG-20250927-WA0007.jpg",
         spotifyEmbedUrl: "...",
       },
       {
+        name: "Los Troperos de Salta",
+        genre: "Folklore",
+        img: "img/WhatsApp Image 2025-09-30 at 00.01.10.jpeg",
+        spotifyEmbedUrl: "...",
+      },
+      {
         name: "Pura Sangre",
-        genre: "Folclore",
-        img: "img/IMG-20250924-WA0014.jpg",
+        genre: "Folklore",
+        img: "img/WhatsApp Image 2025-09-29 at 23.31.22.jpeg",
         spotifyEmbedUrl: "...",
       },
     ];
@@ -325,9 +368,9 @@ document.addEventListener("DOMContentLoaded", () => {
       {
         artist: "Evento Principal 2025",
         title: "Peña Folklórica Gran Evento",
-        date: "2025-10-25",
-        city: "Caseros, Buenos Aires",
-        img: "img/Imagen de WhatsApp 2025-08-26 a las 20.12.24_ce0e19b3.jpg",
+        date: "2025-10-05",
+        city: "12:00 AM - Mexico 2881, Caseros. Sociedad de fomento Alianza.",
+        img: "img/WhatsApp Image 2025-09-29 at 23.28.18.jpeg",
       },
     ];
     const renderEvents = () => {

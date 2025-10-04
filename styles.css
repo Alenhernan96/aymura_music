@@ -1,3 +1,20 @@
+#main-content {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s 0.2s ease-in; /* Aparece con un suave fade-in */
+}
+
+/* Estilos de la pantalla de intro */
+#intro-splash {
+  transition: opacity 0.5s ease-out; /* Desaparece con un fade-out */
+}
+
+/* Clase que usará JavaScript para ocultar la intro */
+#intro-splash.hidden {
+  opacity: 0;
+  pointer-events: none; /* Evita que se pueda hacer clic en la intro cuando es invisible */
+}
+
 /* Oculta la barra de scroll por defecto */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
