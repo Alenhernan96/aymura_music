@@ -104,3 +104,18 @@ body.modal-open {
   --swiper-pagination-bullet-inactive-color: #ffffff;
   --swiper-pagination-bullet-inactive-opacity: 0.5;
 }
+
+/* Puedes agregar esto en styles.css */
+.swiper-about {
+  background: transparent;
+  min-height: 320px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.swiper-about .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 288px;
+  object-fit: cover;
+  border-radius: 1rem;
+}

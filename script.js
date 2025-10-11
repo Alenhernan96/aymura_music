@@ -37,9 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Inicia el sitio si el usuario hace clic en el botón
   skipBtn?.addEventListener("click", startSite);
 
-  // Como seguridad, si el video falla en cargar/reproducir, inicia el sitio después de 10s
-  setTimeout(startSite, 10000);
-
   // --- DECLARACIONES GLOBALES DE MODALES ---
   // CORRECCIÓN: Declaramos las variables de los modales aquí para que sean accesibles globalmente
   const spotifyModal = $("#spotifyModal");
@@ -133,15 +130,21 @@ document.addEventListener("DOMContentLoaded", () => {
         spotifyEmbedUrl: "...",
       },
       {
-        name: "Ainoha Grande",
+        name: "El Maty Paredes",
         genre: "Folklore",
-        img: "img/IMG-20250925-WA0026.jpg",
+        img: "img/Imagen de WhatsApp 2025-08-26 a las 20.12.24_ce0e19b3.jpg",
         spotifyEmbedUrl: "...",
       },
       {
-        name: "Jorge Rios",
+        name: "Aly Gamboa",
         genre: "Folklore",
-        img: "img/IMG-20250925-WA0027.jpg",
+        img: "img/WhatsApp Image 2025-10-06 at 22.32.58.jpeg",
+        spotifyEmbedUrl: "...",
+      },
+      {
+        name: "Ainoha Grande",
+        genre: "Folklore",
+        img: "img/IMG-20250925-WA0026.jpg",
         spotifyEmbedUrl: "...",
       },
       {
@@ -364,6 +367,13 @@ document.addEventListener("DOMContentLoaded", () => {
             caption: "Video Resumen",
           },
         ],
+      },
+      {
+        artist: "Peña Folkorica Aymura Music",
+        title: "Peña Folklórica Gran Evento",
+        date: "2025-11-02",
+        city: "12:00 AM - Coliqueo 2835, Jose C. Paz.",
+        img: "img/WhatsApp Image 2025-10-10 at 21.08.04.jpeg",
       },
       {
         artist: "Evento Principal 2025",
